@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>城隍斩 · 试玩版 v0.15（2v2 战队 / 1v1）</title>
+<title>城隍斩 · 试玩版 v0.17（2v2 战队 / 1v1）</title>
 <style>
 :root{
   --cardW:88px; --cardH:122px;
@@ -851,14 +851,294 @@ body.in-game{--veilA:rgba(10,5,4,.12);--veilB:rgba(10,5,4,.34)}
   :root{--colw:clamp(180px,12.8vw,220px);--topgap:clamp(44px,22vh - 46px,150px);--cardW:78px}
   #board,#board.mode-2v2{gap:4px 8px;padding:0 10px 4px}
 }
+
+/* ---------- 封面启动页（v0.16：纯网页矢量封面 · 三入口：角色图鉴 / 2V2 / 1V1） ---------- */
+#landing{
+  position:fixed; inset:0; z-index:900; overflow:auto;
+  display:flex; flex-direction:column; align-items:center;
+  padding:clamp(16px,3.4vh,40px) 18px clamp(14px,2.6vh,28px);
+  background-color:#F7F5F0;
+  background-image:
+    radial-gradient(58vw 48vw at 50% 36%, rgba(196,28,30,.085), rgba(196,28,30,0) 68%),
+    radial-gradient(120vw 90vw at 50% 118%, rgba(120,90,50,.09), rgba(120,90,50,0) 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+  color:#26211d; -webkit-font-smoothing:antialiased;
+}
+.ld-main{flex:0 0 auto; margin:auto 0; width:100%; max-width:740px; display:flex; flex-direction:column; align-items:center;}
+.ld-hero{position:relative; padding:0 8px; animation:ldTitleIn 1.1s cubic-bezier(.2,.75,.2,1) both;}
+.ld-title{display:block; width:min(70vw,540px); height:auto; filter:drop-shadow(0 12px 20px rgba(150,20,20,.16)) drop-shadow(0 2px 0 rgba(255,255,255,.7));}
+.ld-seal{
+  position:absolute; right:-2%; bottom:0; width:clamp(40px,7vw,58px); aspect-ratio:1;
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; place-items:center; padding:4px;
+  background:linear-gradient(145deg,#c2201c,#981116); color:#fff3e8; border-radius:6px;
+  font-family:"STKaiti","KaiTi","Kaiti SC","Kaiti TC",serif; font-weight:700;
+  font-size:clamp(13px,2.2vw,18px); line-height:1;
+  box-shadow:inset 0 0 0 1.5px rgba(255,240,225,.6), 0 4px 10px rgba(120,10,10,.3);
+  animation:ldStamp .55s cubic-bezier(.2,1.5,.4,1) 1.05s both;
+}
+.ld-seal span:nth-child(1){grid-area:1/2}
+.ld-seal span:nth-child(2){grid-area:2/2}
+.ld-seal span:nth-child(3){grid-area:1/1}
+.ld-seal span:nth-child(4){grid-area:2/1}
+.ld-sub{
+  margin-top:clamp(10px,2vh,18px); display:flex; align-items:center; gap:14px;
+  font-size:clamp(11.5px,1.3vw,13.5px); letter-spacing:.24em; text-indent:.24em; color:#7a6f63; white-space:nowrap;
+  animation:ldRise .7s ease .28s both;
+}
+.ld-sub i{display:block; width:clamp(20px,4vw,44px); height:1px; background:linear-gradient(90deg,transparent,#c9bfae);}
+.ld-sub i:last-child{transform:scaleX(-1)}
+.ld-pill{
+  margin-top:clamp(20px,4.4vh,42px); position:relative; width:min(600px,88vw); height:clamp(50px,7.2vh,60px);
+  display:flex; align-items:center; gap:14px; padding:0 10px 0 22px; border-radius:999px;
+  background:#fff; border:1px solid #e4ddd0; cursor:pointer; color:#3a332c; text-align:left; font-family:inherit;
+  box-shadow:0 2px 6px rgba(60,40,20,.06), 0 10px 28px -10px rgba(60,40,20,.18);
+  transition:box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+  animation:ldRise .7s ease .38s both;
+}
+.ld-pill:hover{border-color:#d9a8a0; box-shadow:0 4px 10px rgba(60,40,20,.08), 0 18px 38px -12px rgba(170,30,30,.3); transform:translateY(-1px);}
+.ld-pill:active{transform:translateY(0) scale(.995);}
+.ld-pill:focus-visible,.ld-btn:focus-visible,.cx-tile:focus-visible,.cx-back:focus-visible{outline:3px solid rgba(179,38,30,.45); outline-offset:2px;}
+.ld-pill-ico{width:22px; height:22px; flex:0 0 auto; color:#b3261e; transition:transform .25s ease;}
+.ld-pill:hover .ld-pill-ico{transform:scale(1.14) rotate(-6deg);}
+.ld-pill-ph{flex:1; min-width:0; font-size:clamp(13.5px,1.6vw,16px); letter-spacing:.06em; color:#6b6258; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.ld-pill-ph b{color:#26211d; font-weight:600;}
+.ld-ph-mini{display:none;}
+.ld-caret{display:inline-block; width:1.5px; height:1.05em; margin-left:3px; vertical-align:-.15em; background:#b3261e; animation:ldCaret 1.1s steps(1) infinite;}
+.ld-pill-tag{
+  flex:0 0 auto; height:38px; padding:0 18px; border-radius:999px; display:inline-flex; align-items:center;
+  background:linear-gradient(180deg,#c9281f,#a8161a); color:#fff; font-size:13px; letter-spacing:.16em; text-indent:.16em; font-weight:600;
+  box-shadow:0 4px 10px -2px rgba(170,20,20,.42);
+}
+.ld-or{
+  margin-top:clamp(14px,2.6vh,24px); display:flex; align-items:center; gap:12px; width:min(600px,88vw);
+  color:#a39a8c; font-size:12px; letter-spacing:.3em; text-indent:.3em; animation:ldRise .7s ease .46s both;
+}
+.ld-or i{flex:1; height:1px; background:linear-gradient(90deg,transparent,#d8d0c2,transparent);}
+.ld-row{margin-top:clamp(12px,2.2vh,18px); display:flex; gap:clamp(10px,1.8vw,18px); width:min(600px,88vw); animation:ldRise .7s ease .52s both;}
+.ld-btn{
+  flex:1 1 0; min-width:0; min-height:clamp(54px,7.6vh,62px); padding:8px 10px; border-radius:16px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  position:relative; overflow:hidden; font-family:inherit; cursor:pointer;
+  background:#fff; border:1px solid #e4ddd0; color:#2a2420;
+  box-shadow:0 2px 6px rgba(60,40,20,.06), 0 10px 26px -12px rgba(60,40,20,.2);
+  transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease, background .2s ease;
+}
+.ld-btn b{font-size:clamp(16px,1.8vw,19px); letter-spacing:.08em; font-weight:700; position:relative; z-index:1;}
+.ld-btn small{font-size:clamp(10.5px,1.15vw,12px); letter-spacing:.08em; color:#8b7f70; position:relative; z-index:1;}
+.ld-btn::after{content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 32%,rgba(179,38,30,.1) 50%,transparent 68%); transform:translateX(-130%); transition:transform .65s ease;}
+.ld-btn:hover{transform:translateY(-2px); border-color:#c98a84; color:#9c1418; box-shadow:0 14px 30px -14px rgba(170,30,30,.45);}
+.ld-btn:hover::after{transform:translateX(130%);}
+.ld-btn:active{transform:translateY(0) scale(.985);}
+.ld-btn-red{background:linear-gradient(180deg,#c62a21,#9d1418); border-color:#8a1114; color:#fff; box-shadow:0 10px 24px -8px rgba(160,20,20,.55), inset 0 1px 0 rgba(255,255,255,.22);}
+.ld-btn-red small{color:rgba(255,236,226,.84);}
+.ld-btn-red::after{background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.3) 50%,transparent 68%);}
+.ld-btn-red:hover{color:#fff; border-color:#7c0e11; box-shadow:0 16px 34px -12px rgba(170,20,20,.7), inset 0 1px 0 rgba(255,255,255,.22);}
+.ld-foot{margin-top:clamp(18px,4vh,40px); font-size:12px; letter-spacing:.16em; color:#a79d8f; text-align:center; animation:ldRise .7s ease .62s both;}
+@keyframes ldTitleIn{0%{opacity:0; transform:translateY(16px) scale(.955); filter:blur(12px);} 100%{opacity:1; transform:none; filter:blur(0);}}
+@keyframes ldRise{0%{opacity:0; transform:translateY(12px);} 100%{opacity:1; transform:none;}}
+@keyframes ldStamp{0%{opacity:0; transform:rotate(16deg) scale(1.9);} 100%{opacity:1; transform:rotate(6deg) scale(1);}}
+@keyframes ldCaret{0%,55%{opacity:1;} 56%,100%{opacity:0;}}
+@media (max-width:560px){
+  .ld-foot-x{display:none;}
+  .ld-ph-full{display:none;}
+  .ld-ph-mini{display:inline;}
+  .ld-foot{letter-spacing:.1em;}
+  .ld-pill{padding-left:18px; gap:10px;}
+  .ld-pill-tag{height:34px; padding:0 14px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ld-hero,.ld-sub,.ld-pill,.ld-or,.ld-row,.ld-foot,.ld-seal{animation:none;}
+}
+
+/* ---------- 角色图鉴（封面 · 查看角色） ---------- */
+#codex{
+  position:fixed; inset:0; z-index:950; display:flex; flex-direction:column;
+  background-color:#F7F5F0;
+  background-image:
+    radial-gradient(900px 500px at 50% 0%, rgba(196,28,30,.065), rgba(196,28,30,0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+  color:#26211d; -webkit-font-smoothing:antialiased; animation:cxIn .28s ease both;
+}
+@keyframes cxIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+.cx-head{
+  flex:0 0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:14px clamp(14px,3vw,32px); border-bottom:1px solid #e6ded1;
+  background:rgba(255,253,249,.86); backdrop-filter:blur(8px); position:relative; z-index:2;
+}
+.cx-back{
+  height:36px; padding:0 16px; border-radius:999px; border:1px solid #e0d6c6; background:#fff; color:#5a5146;
+  font-size:13px; letter-spacing:.06em; font-family:inherit; cursor:pointer; white-space:nowrap;
+  transition:border-color .18s, color .18s, box-shadow .18s;
+}
+.cx-back:hover{border-color:#c98a84; color:#9c1418; box-shadow:0 6px 14px -8px rgba(170,30,30,.4);}
+.cx-title{flex:1; text-align:center; font-size:clamp(17px,2vw,21px); font-weight:700; letter-spacing:.16em; white-space:nowrap; font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;}
+.cx-title em{font-style:normal; font-size:12px; color:#a3241f; letter-spacing:.08em; font-weight:600; margin-left:4px; font-family:"PingFang SC","Microsoft YaHei",sans-serif; display:inline-block; min-width:66px; text-align:left;}
+.cx-search{
+  flex:0 1 320px; min-width:200px; height:40px; display:flex; align-items:center; gap:8px; padding:0 8px 0 14px;
+  background:#fff; border:1px solid #e4ddd0; border-radius:999px; transition:border-color .18s, box-shadow .18s;
+}
+.cx-search:focus-within{border-color:#c98a84; box-shadow:0 0 0 3px rgba(179,38,30,.1);}
+.cx-search svg{width:18px; height:18px; flex:0 0 auto; color:#b3261e;}
+.cx-search input{flex:1; min-width:0; border:none; outline:none; background:transparent; font-size:14px; color:#26211d; font-family:inherit; letter-spacing:.02em;}
+.cx-search input::placeholder{color:#a39a8c;}
+.cx-search input::-webkit-search-cancel-button{-webkit-appearance:none;}
+.cx-clear{width:26px; height:26px; border-radius:50%; border:none; background:#f1ebe0; color:#6b6258; font-size:16px; line-height:1; flex:0 0 auto;}
+.cx-clear:hover{background:#e6ddd0;}
+@media (max-width:760px){
+  .cx-head{gap:10px;}
+  .cx-title{order:1; text-align:right; flex:1;}
+  .cx-back{order:0;}
+  .cx-search{order:2; flex:1 1 100%;}
+}
+.cx-body{flex:1; overflow:auto; padding:clamp(8px,2vw,22px) clamp(14px,4vw,48px) 56px; scroll-behavior:smooth;}
+.cx-inner{max-width:1160px; margin:0 auto;}
+.cx-group{margin-top:22px; --tc:#b3261e;}
+.cx-gh{display:flex; align-items:center; gap:10px; margin:0 0 12px; font-weight:700; font-size:16px; letter-spacing:.2em; color:var(--tc,#b3261e); font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;}
+.cx-gh .cx-dot{width:9px; height:9px; background:var(--tc,#b3261e); transform:rotate(45deg); border-radius:2px; display:inline-block;}
+.cx-gh small{font-family:"PingFang SC","Microsoft YaHei",sans-serif; font-weight:500; font-size:12px; letter-spacing:.08em; color:#9a8f80; margin-left:2px;}
+.cx-gh::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(120,100,80,.22),transparent);}
+.cx-group[data-tier="神"]{--tc:#b3261e;}
+.cx-group[data-tier="半神"]{--tc:#a13f6a;}
+.cx-group[data-tier="州"]{--tc:#9a6a14;}
+.cx-group[data-tier="国"]{--tc:#2f4f8f;}
+.cx-group[data-tier="省"]{--tc:#3f7a6c;}
+.cx-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px;}
+.cx-tile{
+  position:relative; text-align:left; background:#fff; border:1px solid #e6ded1; border-radius:16px;
+  padding:15px 18px 14px 20px; cursor:pointer; font-family:inherit; color:inherit; overflow:hidden;
+  display:flex; flex-direction:column; gap:5px; min-height:104px;
+  box-shadow:0 1px 2px rgba(60,40,20,.04);
+  transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+  animation:cxTileIn .42s cubic-bezier(.2,.75,.2,1) both; animation-delay:calc(var(--i,0) * 26ms);
+}
+.cx-tile::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--tc); opacity:.55; transition:opacity .2s, width .2s;}
+.cx-tile:hover{transform:translateY(-2px); border-color:#dcc3b4; box-shadow:0 16px 28px -16px rgba(80,30,20,.4);}
+.cx-tile:hover::before{opacity:1; width:5px;}
+.cx-tile-top{display:flex; align-items:center; gap:8px;}
+.cx-name{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; font-size:23px; font-weight:800; letter-spacing:.06em; color:#1f1a16; line-height:1.2;}
+.cx-badge{font-size:11px; font-weight:700; padding:2px 7px; border-radius:6px; background:var(--tc); color:#fff; letter-spacing:.06em; white-space:nowrap;}
+.cx-epi{font-size:12.5px; color:#8b7f70; letter-spacing:.06em;}
+.cx-sks{margin-top:4px; display:flex; flex-wrap:wrap; gap:5px;}
+.cx-tag{display:inline-block; padding:1px 9px; border-radius:999px; background:#f8f2e7; border:1px solid #ecdfc9; color:#6b4a1e; font-size:12px; letter-spacing:.02em;}
+.cx-tag-type{background:#f3f0f5; border-color:#e4dfe9; color:#5d5470;}
+.cx-tile::after{content:"查看 →"; position:absolute; right:14px; bottom:12px; font-size:11.5px; color:#b3261e; opacity:0; transform:translateX(-4px); transition:opacity .2s, transform .2s; letter-spacing:.06em;}
+.cx-tile:hover::after{opacity:1; transform:none;}
+@keyframes cxTileIn{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:none;}}
+.cx-empty{padding:72px 0; text-align:center; color:#9a8f80; letter-spacing:.14em; font-size:14px;}
+.cx-empty b{display:block; font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; font-size:22px; color:#6b6258; margin-bottom:8px; letter-spacing:.2em;}
+
+/* 角色详情抽屉 */
+.cx-mask{position:absolute; inset:0; background:rgba(46,28,18,.3); opacity:0; pointer-events:none; transition:opacity .26s ease; z-index:3;}
+.cx-mask.show{opacity:1; pointer-events:auto;}
+.cx-detail{
+  position:absolute; top:0; right:0; bottom:0; width:min(560px,100%); z-index:4;
+  background:#FCFAF5; border-left:1px solid #e6d8c4; box-shadow:-24px 0 60px -24px rgba(50,20,10,.45);
+  transform:translateX(105%); transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.cx-detail.open{transform:none;}
+.cx-dh{flex:0 0 auto; padding:14px 20px; display:flex; align-items:center; gap:12px; border-bottom:1px solid #eadfce; background:linear-gradient(180deg,#fffdf8,#f9f4ea);}
+.cx-dc{flex:1; overflow:auto; padding:22px 24px 44px; scroll-behavior:smooth;}
+.cx-dhead{display:flex; align-items:flex-end; flex-wrap:wrap; gap:6px 12px;}
+.cx-dname{margin:0; font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; font-size:36px; font-weight:900; letter-spacing:.08em; color:#1f1a16; line-height:1.1;}
+.cx-depi{font-size:14px; color:#8b7f70; letter-spacing:.1em; padding-bottom:4px;}
+.cx-dmeta{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+.cx-chip{display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 12px; border-radius:999px; font-size:12.5px; letter-spacing:.06em; background:#fff; border:1px solid #e6d8c4; color:#5a5146;}
+.cx-chip b{color:#26211d; font-weight:700;}
+.cx-chip-tier{border-color:transparent; background:var(--tc,#b3261e); color:#fff;}
+.cx-chip-tier b{color:#fff;}
+.cx-sectitle{margin:24px 0 2px; display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.28em; color:#9a8f80; font-weight:600;}
+.cx-sectitle::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,#e6d8c4,transparent);}
+.cx-skill{background:#fff; border:1px solid #ece2d2; border-radius:14px; padding:13px 16px 14px; margin-top:11px; box-shadow:0 1px 0 rgba(60,30,10,.03); animation:cxSkillIn .36s ease both; animation-delay:calc(var(--i,0) * 55ms);}
+@keyframes cxSkillIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+.cx-skh{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.cx-skn{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; font-size:18px; font-weight:800; color:#1f1a16; letter-spacing:.04em;}
+.cx-skt{font-size:11.5px; padding:1px 8px; border-radius:999px; letter-spacing:.06em; border:1px solid transparent; white-space:nowrap;}
+.cx-skt.act{background:#fdeceb; border-color:#f3c9c4; color:#a3241f;}
+.cx-skt.pas{background:#eaf1f8; border-color:#cbdcee; color:#2f5a8a;}
+.cx-skt.tri,.cx-skt.lock{background:#f7f0dc; border-color:#e8d9ae; color:#866212;}
+.cx-skt.extra{background:#f3f0f5; border-color:#e0d9e8; color:#5d5470;}
+.cx-skt-text{margin:8px 0 0; font-size:14.5px; line-height:1.85; color:#3a332c; letter-spacing:.01em; word-break:break-word;}
+.cx-dfoot{margin-top:22px; font-size:12px; color:#a39a8c; letter-spacing:.08em; line-height:1.7;}
+/* 七维能力图（v0.17：图鉴详情页） */
+.cx-qw{background:#fff; border:1px solid #ece2d2; border-radius:14px; padding:12px 14px; margin-top:11px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; box-shadow:0 1px 0 rgba(60,30,10,.03); animation:cxSkillIn .36s ease both;}
+.cx-qw-top{flex:1 1 100%; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 4px 4px;}
+.cx-type{display:inline-flex; align-items:center; height:24px; padding:0 11px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.1em; border:1px solid transparent; white-space:nowrap;}
+.cx-type.t-atk{background:#fdeceb; border-color:#f3c9c4; color:#a3241f;}
+.cx-type.t-def{background:#eaf1f8; border-color:#cbdcee; color:#2f5a8a;}
+.cx-type.t-ctl{background:#f3edf8; border-color:#ddcfe9; color:#6b3f8f;}
+.cx-type.t-sup{background:#e9f5ef; border-color:#c4e3d3; color:#2c7a5d;}
+.cx-type.t-all{background:#f9f1dc; border-color:#ead9a8; color:#8a5d10;}
+.cx-qw-total{font-size:12.5px; letter-spacing:.08em; color:#8b7f70; white-space:nowrap;}
+.cx-qw-total b{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; font-size:20px; font-weight:800; color:var(--tc,#b3261e); margin:0 2px; vertical-align:-2px;}
+.cx-qw-svg{flex:1 1 250px; min-width:0; max-width:320px; margin:0 auto;}
+.cx-radar{display:block; width:100%; height:auto; overflow:visible;}
+.cx-radar-lab{font-size:12.5px; fill:#7a6e60; letter-spacing:.04em;}
+.cx-radar-shape{transform-box:view-box; transform-origin:160px 148px; animation:cxRadarIn .6s cubic-bezier(.2,.8,.2,1) .1s both;}
+@keyframes cxRadarIn{from{transform:scale(.25); opacity:0;} to{transform:none; opacity:1;}}
+.cx-qw-list{flex:1 1 150px; min-width:0; display:flex; flex-direction:column; gap:7px; padding:0 2px;}
+.cx-qw-row{display:flex; align-items:center; gap:8px; font-size:12.5px; color:#4a4239;}
+.cx-qw-k{flex:0 0 4.4em; letter-spacing:.04em; color:#6b6258; white-space:nowrap;}
+.cx-qw-bar{flex:1; display:flex; gap:3px;}
+.cx-qw-bar i{flex:1; height:7px; border-radius:2px; background:#efe6d6;}
+.cx-qw-bar i.on{background:var(--tc,#b3261e);}
+.cx-qw-n{flex:0 0 1.2em; text-align:right; font-weight:700; color:#26211d; font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion:reduce){.cx-qw,.cx-radar-shape{animation:none;}}
 </style>
 </head>
 <body>
 
+<!-- ============ 封面启动页（v0.16：毛体矢量标题 + 朱印 + 三个入口） ============ -->
+<div id="landing">
+  <div class="ld-main">
+    <div class="ld-hero">
+      <svg class="ld-title" viewBox="0 0 741 322" role="img" aria-label="城隍斬"><defs><linearGradient id="ldInk" x1="0" y1="0" x2="0.22" y2="1"><stop offset="0" stop-color="#e22b20"/><stop offset=".5" stop-color="#c8161c"/><stop offset="1" stop-color="#9a0d15"/></linearGradient></defs><path fill="url(#ldInk)" fill-rule="evenodd" d="M552.0,6.7 548.0,8.1 542.3,8.2 534.0,13.4 528.7,14.6 524.7,19.5 524.3,21.0 525.0,24.7 526.3,25.8 530.0,27.8 531.2,30.0 531.6,32.3 531.8,35.3 531.0,48.3 530.4,51.3 529.1,53.0 514.7,59.7 501.7,63.9 496.3,64.1 491.7,62.6 490.3,62.7 487.0,65.3 485.9,67.0 486.9,71.0 486.5,73.0 488.0,74.9 490.6,76.7 493.3,79.4 504.3,83.5 507.0,83.8 511.0,83.4 517.8,81.3 523.0,79.3 524.7,78.1 526.3,77.9 527.1,78.7 527.3,81.3 526.7,87.0 526.0,89.0 512.7,96.4 508.4,99.7 503.3,106.0 500.5,108.7 497.0,114.6 496.3,114.8 495.7,114.3 492.4,109.3 492.2,107.0 492.7,103.2 489.3,103.8 485.0,105.7 480.7,110.7 478.2,120.0 478.3,122.7 480.0,130.3 482.8,138.3 485.9,144.3 488.5,150.7 492.1,156.0 496.0,159.1 501.3,160.4 505.7,162.5 506.7,164.4 509.7,162.7 511.0,161.2 512.3,158.5 518.0,155.6 520.7,154.9 521.2,155.3 521.6,156.7 521.5,163.0 521.0,164.8 519.0,166.3 510.7,170.2 498.7,174.9 497.8,174.3 498.4,172.7 499.9,171.3 500.5,170.0 502.6,168.7 502.3,168.2 501.4,168.3 500.3,169.7 498.0,170.7 490.1,177.3 483.7,181.2 481.0,182.2 477.0,182.0 473.0,184.0 471.0,187.3 468.0,190.7 468.1,195.3 467.1,199.3 467.1,201.7 468.0,203.8 470.0,204.9 476.3,206.2 478.7,205.8 482.7,204.2 488.0,200.6 490.6,199.3 492.7,197.5 508.9,188.0 514.1,185.3 516.7,183.5 519.3,183.0 520.0,184.0 519.8,196.7 517.6,215.7 517.0,216.9 516.3,216.9 515.0,214.4 514.4,215.3 514.1,217.0 514.3,233.3 515.7,238.1 518.0,243.7 518.5,247.3 520.0,250.5 524.7,254.4 526.7,254.0 528.7,252.4 529.8,250.7 530.7,245.3 533.4,238.7 534.4,228.0 535.9,221.7 536.3,213.7 537.2,208.3 538.0,198.7 538.4,180.3 539.3,174.7 540.0,173.5 541.0,172.9 550.3,168.7 556.0,167.3 560.7,164.5 567.7,161.7 569.7,159.3 569.6,156.7 570.0,155.7 573.5,153.0 573.2,152.3 572.3,151.9 568.0,151.5 565.0,150.2 559.0,149.9 550.3,150.6 550.0,151.0 550.2,152.7 549.7,153.3 542.7,156.2 540.7,156.3 539.9,154.3 540.0,148.0 540.7,146.3 545.3,143.9 547.3,143.8 549.7,144.8 551.7,144.3 557.0,141.2 562.7,135.0 569.2,122.0 577.8,100.0 582.7,93.9 583.6,90.3 582.9,86.0 581.0,82.7 579.3,80.7 577.0,78.8 570.7,75.7 565.7,74.5 563.0,74.6 559.7,76.2 552.7,78.5 549.3,80.3 545.7,81.0 544.6,80.3 544.3,78.0 544.7,72.1 545.5,69.0 546.2,68.0 553.3,64.4 567.9,59.0 571.3,56.4 573.9,50.7 573.5,49.0 571.9,46.7 571.5,43.7 570.7,42.3 563.7,39.8 555.0,39.6 554.0,39.0 552.6,36.7 552.0,34.7 552.0,32.0 553.2,27.7 554.1,21.7 555.4,18.0 556.1,12.3 555.8,9.7 555.0,7.7 553.7,6.9Z M159.3,17.9 155.3,19.8 150.8,20.7 149.3,21.6 148.8,22.7 148.7,25.0 144.7,29.7 144.3,35.0 145.7,36.3 149.0,36.6 155.6,40.7 162.1,52.0 168.3,67.0 171.4,72.7 172.3,76.0 176.3,84.0 177.6,89.3 175.7,91.2 167.0,97.1 158.7,102.4 152.3,105.8 149.3,106.1 146.7,103.7 145.0,103.4 143.3,103.9 140.5,106.0 137.4,110.3 136.9,112.3 138.8,117.0 138.5,119.0 134.4,130.0 133.4,135.0 119.4,186.7 118.4,189.0 115.6,199.3 113.1,204.3 112.3,204.7 111.9,204.3 111.3,201.2 110.7,200.5 108.6,204.3 107.1,212.3 105.6,217.0 105.7,222.7 108.8,228.7 109.9,236.0 112.7,240.1 114.7,241.7 118.7,243.0 120.7,242.2 123.2,240.0 125.0,236.4 127.0,229.9 130.4,212.7 138.0,184.7 139.1,182.3 140.3,181.1 143.7,179.5 150.3,174.1 156.0,167.7 160.0,164.3 172.3,155.3 174.0,154.8 174.8,155.3 174.1,161.0 171.2,170.3 167.1,178.7 164.2,183.3 162.7,184.7 161.0,184.8 157.7,183.7 155.7,181.5 154.7,180.9 154.0,181.5 153.7,182.7 154.2,188.0 155.1,191.3 155.9,196.7 156.7,198.1 159.3,200.0 160.4,203.3 161.7,204.2 163.3,204.5 168.3,203.5 170.3,202.3 178.1,193.7 184.0,183.0 189.2,170.7 193.3,159.3 195.6,151.0 197.4,147.0 198.5,141.7 199.3,140.8 201.3,143.0 203.3,147.0 204.4,150.3 211.5,165.0 212.6,168.7 205.5,183.3 201.5,189.7 197.4,198.7 192.6,204.7 189.9,210.7 191.0,210.7 193.0,209.3 199.2,203.3 201.0,200.3 203.5,198.7 203.8,197.0 204.7,196.3 205.3,196.1 205.6,197.0 205.0,198.1 203.8,198.7 203.3,201.3 202.3,202.2 200.7,205.0 201.0,205.5 203.1,205.0 211.0,198.0 220.7,187.2 222.0,187.2 223.2,188.3 225.3,192.0 236.6,213.0 238.6,215.7 244.4,226.0 255.2,242.0 257.9,246.7 258.0,247.7 256.7,248.7 258.2,251.7 266.0,263.0 272.0,268.9 285.0,279.3 292.0,279.9 296.7,282.0 299.7,282.6 301.0,282.4 303.0,281.1 305.3,279.0 304.6,273.7 305.6,270.3 305.1,266.0 301.3,254.7 296.0,244.7 295.3,241.7 293.1,236.7 291.0,232.5 289.0,231.2 288.5,230.3 287.1,225.0 284.2,218.7 279.0,203.4 278.6,203.0 278.1,203.7 277.7,208.1 277.3,208.2 276.7,207.1 275.4,200.0 273.0,190.8 271.7,190.1 271.1,193.0 270.9,204.7 272.1,219.0 271.8,223.0 271.3,223.7 270.7,223.6 266.0,218.3 252.3,199.2 251.2,196.7 242.4,183.3 236.3,172.7 234.8,169.0 234.7,167.3 235.7,165.0 239.3,159.8 244.0,151.3 247.8,143.0 251.0,137.8 253.7,131.0 254.2,128.7 254.0,126.0 252.8,121.3 251.3,117.7 250.0,116.4 246.3,114.7 243.7,110.7 240.3,109.1 238.4,109.0 235.0,110.3 232.7,110.5 231.0,111.7 229.7,114.0 229.2,116.3 230.1,121.0 229.5,127.7 227.4,134.7 226.3,136.5 225.3,139.7 223.0,144.3 222.0,144.4 220.2,141.7 212.3,124.7 206.4,110.0 204.6,104.0 204.7,103.0 205.7,101.7 211.3,97.3 213.6,94.7 214.8,87.0 214.1,85.0 209.7,78.8 206.3,76.7 202.0,75.3 195.7,76.5 193.9,75.3 192.3,72.0 191.3,68.0 188.3,60.7 187.3,57.0 186.2,55.0 185.1,49.0 182.2,43.7 180.9,37.3 179.0,33.0 175.7,27.7 174.7,25.0 172.3,23.4 171.0,21.4 169.7,20.4 164.7,19.1 162.0,17.9Z M638.7,42.3 637.3,42.9 635.0,45.2 632.6,45.3 631.3,45.9 628.7,48.5 625.7,54.3 626.0,55.3 628.0,57.3 627.9,59.7 627.2,61.7 604.3,92.4 595.3,106.7 593.7,107.7 592.0,107.9 590.7,108.6 588.3,111.4 582.8,125.0 583.3,126.3 585.7,125.7 586.7,125.8 587.4,128.7 585.4,141.0 584.5,143.7 583.8,151.0 582.4,157.3 581.0,161.3 576.5,170.0 575.6,175.3 576.4,182.7 579.4,188.7 581.0,193.6 582.3,194.6 585.0,195.5 586.7,196.8 588.7,197.5 594.0,194.7 597.3,191.1 598.5,186.0 601.0,181.4 602.0,177.7 602.4,173.0 604.5,165.3 609.2,152.3 610.5,150.0 613.7,145.7 620.0,140.4 623.7,138.6 625.0,138.7 625.8,142.0 626.2,151.0 626.3,182.3 625.6,218.3 624.3,232.7 623.3,254.3 622.5,258.3 621.5,269.7 620.4,274.0 619.3,284.7 618.1,290.0 618.2,297.0 616.3,302.2 616.0,307.0 616.3,308.0 617.0,308.4 619.2,306.3 625.1,287.0 626.1,281.3 627.6,279.3 628.7,275.1 629.9,274.0 630.0,264.7 630.5,262.3 631.5,260.7 632.0,257.3 632.7,256.5 633.2,258.3 632.7,264.7 630.7,274.0 631.5,278.3 630.6,281.7 631.7,284.9 632.3,285.0 633.1,284.3 637.5,271.0 638.3,269.3 640.7,266.7 641.1,264.7 641.1,260.7 640.7,260.2 640.0,263.3 639.0,263.4 638.4,262.7 639.0,259.0 640.7,256.9 641.3,258.7 642.0,259.0 642.7,258.8 645.1,252.7 645.7,243.0 647.7,234.5 648.0,228.0 647.6,220.0 648.0,217.3 649.0,215.0 649.3,211.7 649.5,206.3 649.0,198.3 649.8,193.0 649.3,185.0 649.7,179.3 648.1,172.0 648.1,160.7 648.2,153.3 649.1,150.7 649.7,144.7 649.8,138.0 647.4,130.7 647.9,129.0 650.3,127.5 663.3,123.7 691.1,117.0 694.1,115.3 695.7,112.9 693.7,112.6 690.0,113.3 688.7,113.2 688.1,112.7 688.7,112.0 691.0,111.5 692.7,110.5 699.7,109.4 708.1,107.3 726.0,102.2 731.3,101.7 732.5,100.7 732.3,100.0 731.3,99.6 723.3,99.9 716.7,101.2 702.0,102.4 698.7,103.4 689.7,104.1 689.2,103.3 690.0,102.5 699.2,101.0 699.0,100.5 698.3,100.2 692.0,100.0 685.9,100.7 682.7,101.5 677.0,101.8 666.7,103.8 658.0,104.5 651.3,107.4 641.9,110.3 638.7,111.8 632.0,112.4 628.7,113.7 625.9,116.3 625.7,118.7 625.0,119.6 616.0,125.3 610.3,130.0 607.3,133.1 604.7,134.7 604.2,134.0 604.0,131.0 604.3,123.7 603.9,119.3 603.1,117.3 600.8,114.7 601.9,112.3 604.7,109.9 608.7,107.6 613.0,102.4 614.8,102.7 619.7,98.3 632.3,88.5 634.3,87.3 636.7,84.7 639.2,83.0 643.0,79.5 646.0,77.7 650.3,76.9 656.2,74.0 659.0,71.3 661.3,66.3 661.7,64.7 661.3,62.1 658.4,56.7 657.3,56.1 652.8,55.3 648.5,51.3 647.4,49.7 647.5,46.7 646.3,44.6 645.0,43.9Z M412.3,44.7 406.4,46.7 404.3,47.9 402.8,49.7 400.9,54.0 400.9,55.3 402.9,58.3 402.1,63.3 398.0,72.2 396.3,74.4 385.8,93.3 385.9,94.7 387.0,94.9 392.7,90.6 394.0,90.9 395.3,91.1 402.0,86.3 410.3,81.9 412.7,80.1 417.3,78.3 422.0,75.3 425.1,71.7 426.6,66.0 425.2,60.0 422.3,57.9 420.2,55.3 419.1,52.7 419.5,49.7 418.9,48.0 416.2,46.0Z M226.3,45.0 224.0,45.7 221.3,47.7 220.3,49.0 220.2,50.7 220.9,52.0 224.3,54.0 232.6,64.0 232.7,65.7 229.4,70.0 229.0,71.0 229.3,71.7 231.7,71.9 236.0,70.8 245.5,75.3 250.7,76.9 253.0,76.8 257.3,75.7 259.7,75.7 261.8,75.0 264.9,71.7 265.8,67.3 267.6,64.7 268.0,62.3 267.0,57.3 261.6,53.0 260.4,51.7 259.3,48.7 257.8,47.0 251.7,44.7 242.7,46.2 237.0,46.6Z M348.3,77.7 338.7,82.6 331.3,87.5 328.7,88.6 321.3,93.2 309.2,99.3 299.3,102.4 296.3,102.1 293.7,100.6 291.3,100.8 290.2,102.3 289.7,105.5 288.1,107.7 288.1,109.7 290.7,113.9 294.3,117.1 301.3,121.1 304.3,122.0 307.7,122.1 310.1,121.7 315.3,119.4 319.0,116.0 332.3,106.6 335.7,104.8 336.6,105.0 335.4,109.3 333.5,113.7 330.6,118.7 330.3,125.7 331.5,129.0 333.2,131.7 335.7,134.0 340.5,136.7 341.7,138.1 343.4,142.3 343.6,146.0 343.1,149.0 341.3,152.7 339.7,154.2 337.0,154.7 331.8,154.0 328.0,151.4 327.5,150.7 327.4,137.3 326.2,134.3 323.0,131.8 321.3,131.7 315.7,137.0 314.5,140.7 314.3,146.7 312.6,154.7 308.3,193.7 308.1,201.3 307.0,205.7 305.5,212.3 305.6,217.3 306.5,221.0 309.1,225.7 311.5,232.3 313.0,233.9 317.7,235.6 319.7,235.6 321.3,234.7 322.9,232.3 323.6,229.0 326.1,223.7 329.8,199.0 331.4,194.7 332.3,188.3 333.7,183.7 333.4,182.3 332.5,182.3 330.5,186.7 328.7,188.9 327.3,191.4 325.3,193.9 324.5,194.0 324.0,189.3 324.3,181.0 325.9,159.3 326.6,156.3 327.3,155.8 328.0,156.2 331.3,161.1 332.7,164.6 338.1,171.0 339.7,171.6 345.0,171.7 347.0,171.0 348.7,168.7 351.4,167.3 355.7,161.8 359.2,154.7 360.3,145.0 359.3,136.8 356.0,131.1 351.3,126.5 348.3,125.0 345.8,122.0 345.5,120.7 348.5,115.0 356.3,104.2 367.0,91.7 368.6,86.3 366.9,82.0 363.0,78.2 352.3,77.5Z M431.0,80.0 427.0,80.4 422.3,83.1 408.7,88.6 405.0,91.1 396.7,95.8 393.0,98.7 387.0,105.0 385.9,105.0 381.2,100.7 379.0,99.7 375.3,100.1 374.3,100.8 373.1,102.7 372.5,105.3 370.5,109.3 370.0,114.3 371.0,116.3 373.3,117.8 374.1,119.7 380.3,146.7 382.6,151.0 384.3,153.0 387.0,155.4 390.7,156.5 391.7,157.0 392.3,159.1 394.0,159.0 399.3,156.1 409.0,149.5 414.0,146.8 414.9,147.0 417.4,149.3 419.0,149.8 420.3,149.5 424.0,145.8 427.3,144.8 431.0,141.3 434.9,135.0 435.7,132.0 439.1,124.7 440.3,120.7 441.3,119.0 444.3,110.0 446.8,104.7 448.9,102.0 451.0,98.4 451.5,95.0 451.1,93.0 449.1,88.3 446.0,84.8 444.3,84.0 441.0,83.2 437.3,80.3 434.3,79.8Z M90.0,83.6 85.0,85.0 81.0,87.2 76.7,88.1 71.7,92.0 67.0,92.6 63.0,98.0 62.8,99.3 63.2,102.0 62.5,104.7 62.9,105.7 64.3,106.4 68.3,106.9 70.2,108.0 71.7,110.3 73.0,116.3 73.5,123.0 73.6,128.0 72.7,130.1 63.0,135.2 60.0,136.3 46.0,143.1 35.0,147.2 29.7,148.3 26.3,148.3 22.7,146.9 21.4,143.3 18.7,143.5 15.9,145.7 14.7,149.7 10.7,150.6 8.5,152.3 8.4,156.7 10.2,166.3 9.7,169.7 7.3,175.0 7.0,179.3 8.0,183.3 9.7,186.7 13.3,190.1 16.7,190.9 21.0,190.6 24.0,191.1 27.3,190.2 34.7,185.2 37.0,181.1 40.0,178.4 51.0,170.6 58.7,165.6 69.7,159.6 72.3,158.6 73.7,159.0 74.1,164.7 73.0,186.7 71.3,189.1 63.7,196.4 61.6,199.0 57.0,202.5 56.3,202.7 55.0,201.9 53.3,202.6 50.5,204.7 48.0,208.2 44.3,213.2 43.4,221.7 41.5,227.0 41.3,230.0 41.7,231.9 44.0,235.3 46.7,235.8 49.3,235.4 52.3,233.8 55.7,233.2 59.3,231.3 60.7,229.7 63.9,227.3 69.0,222.6 73.3,217.3 75.3,215.5 76.5,213.7 85.3,204.9 88.5,200.7 91.0,198.5 95.3,193.1 100.3,185.3 108.0,175.0 109.4,171.7 109.2,171.0 107.8,170.7 108.5,168.7 115.1,159.7 118.1,154.0 119.5,152.7 119.0,152.0 118.3,152.2 102.9,165.3 93.0,172.4 92.2,172.3 92.6,169.7 95.2,162.0 97.2,154.3 97.8,151.0 97.8,148.0 98.7,145.7 100.0,144.4 111.3,139.0 114.7,135.8 118.0,134.0 121.0,130.7 122.4,127.3 121.9,125.3 120.4,122.0 120.4,120.7 121.4,118.3 120.3,116.3 113.7,113.3 112.0,113.1 108.7,113.6 105.7,113.3 103.7,111.7 103.5,108.0 105.2,99.7 105.2,97.0 103.9,92.7 101.6,88.7 101.0,88.1 98.7,87.6 94.7,84.4Z M556.0,90.9 547.7,93.2 545.0,94.4 543.3,96.0 542.4,101.3 542.8,104.3 543.7,104.9 547.3,104.3 549.0,104.5 554.0,108.0 554.7,108.0 555.4,107.3 558.4,97.7 559.0,93.7 558.8,92.3 557.7,91.0Z M425.3,96.3 413.0,99.9 410.7,101.3 408.7,101.8 399.7,105.8 394.0,107.5 391.0,109.3 390.2,110.3 390.3,112.7 391.8,118.7 392.3,119.3 393.3,119.5 395.5,118.3 407.2,112.7 413.7,110.4 417.7,110.6 421.0,112.4 422.1,114.3 423.0,114.2 425.3,109.3 427.6,102.0 427.3,97.0 426.7,96.4Z M523.3,104.3 519.0,106.2 506.0,113.5 504.8,114.7 503.7,117.1 502.3,122.0 502.5,125.7 504.2,128.7 504.7,128.8 506.7,125.8 510.7,122.3 523.7,114.2 525.0,109.0 525.3,105.3 524.7,104.2Z M188.3,115.6 185.6,117.3 182.0,121.3 176.7,126.1 174.0,129.7 168.7,134.8 163.9,140.7 162.9,142.3 163.0,142.7 163.6,142.7 167.0,141.0 172.6,137.3 176.7,135.3 181.0,132.4 186.7,131.5 191.0,132.5 193.9,134.3 196.7,137.2 197.7,137.0 197.9,136.0 197.4,134.3 196.5,133.0 195.7,130.0 192.4,123.0 191.1,119.0 189.8,116.3Z M549.7,117.0 546.3,118.3 541.8,122.0 541.2,125.0 541.2,129.0 541.5,129.7 542.3,129.8 546.3,127.8 547.8,126.3 551.2,118.0 551.0,117.0Z M170.0,119.3 166.0,120.3 159.3,123.3 155.0,124.0 150.3,123.6 148.7,125.3 148.1,127.3 147.1,139.3 146.0,144.0 145.3,151.0 144.6,153.0 145.0,153.8 146.2,153.7 149.7,151.3 151.0,150.0 167.5,125.7 170.5,120.7 170.7,119.3Z M420.0,120.0 412.7,124.8 405.3,130.7 404.3,130.3 404.9,128.3 404.3,127.6 398.3,129.3 394.7,129.7 394.1,130.7 394.2,134.3 395.3,136.9 396.3,138.7 399.0,137.3 399.7,137.4 400.3,138.5 401.3,138.7 404.0,138.1 406.9,136.3 410.3,135.2 412.7,133.9 416.7,132.9 417.9,131.0 421.4,121.7 421.3,120.3 420.7,119.9Z M519.7,130.0 511.3,133.1 507.3,133.1 506.6,133.7 506.4,135.3 508.3,144.0 508.9,145.0 510.3,145.1 512.7,143.7 515.7,142.9 519.7,141.0 522.4,139.0 522.9,137.3 523.0,134.3 522.5,132.7 522.8,130.3 522.0,129.7Z M421.3,152.3 406.0,158.3 399.7,161.3 396.7,162.2 393.7,164.2 386.3,167.0 384.8,167.0 384.0,165.5 381.0,166.5 377.7,168.8 375.7,172.3 374.8,175.3 375.1,178.0 376.7,180.6 379.0,182.1 386.7,181.4 397.0,177.2 398.7,177.5 399.3,178.3 399.8,180.3 399.6,182.7 399.2,184.7 398.3,185.8 395.7,187.3 386.0,191.2 380.3,192.2 375.8,196.3 374.3,199.7 374.8,202.3 376.0,203.8 378.1,205.3 381.0,206.3 386.3,205.6 388.7,206.6 392.9,211.7 393.3,213.0 389.3,215.3 384.6,216.3 379.7,218.0 376.7,218.5 367.7,221.4 363.3,222.0 361.7,221.4 359.3,221.5 356.7,222.4 352.5,225.3 351.4,226.7 351.2,228.7 351.7,231.0 351.1,234.0 351.6,236.3 353.3,238.4 355.7,239.5 359.0,240.0 363.0,239.8 376.0,235.5 378.3,235.1 388.0,232.2 406.3,228.2 413.3,227.8 416.0,228.6 426.3,227.8 429.3,227.1 439.0,226.6 445.0,227.0 451.0,225.9 455.3,225.9 457.7,224.9 461.2,220.7 461.9,217.0 461.0,214.6 456.8,211.7 454.2,208.7 446.8,206.3 440.7,205.9 423.0,208.4 418.3,209.5 415.7,209.3 414.6,208.7 414.8,207.0 416.3,204.6 428.3,194.1 430.7,192.7 433.3,189.0 433.8,187.3 433.5,185.0 431.5,181.3 427.0,178.4 424.3,177.9 417.3,179.4 415.8,178.7 415.3,174.7 414.3,172.3 414.7,170.9 420.0,167.8 427.0,165.3 431.7,161.8 432.8,160.0 432.8,157.0 430.7,154.5 426.0,152.4Z M416.7,194.3 415.5,195.0 415.3,195.7 415.7,196.2 417.0,195.7 417.2,194.7Z M395.7,200.3 392.7,201.5 390.7,203.0 390.8,204.0 391.6,205.0 393.7,205.9 396.3,206.4 397.3,205.3 397.9,200.7 397.0,200.0Z"/></svg>
+      <div class="ld-seal" aria-hidden="true"><span>城</span><span>隍</span><span>斬</span><span>印</span></div>
+    </div>
+    <div class="ld-sub"><i></i><span>中国历史人物桌游 · 试玩版 v0.17</span><i></i></div>
+    <button type="button" class="ld-pill" id="btnLandingCodex" aria-label="查看角色图鉴" title="打开角色图鉴：17 名角色与技能正文">
+      <svg class="ld-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.2 20.2l-4.1-4.1"/></svg>
+      <span class="ld-pill-ph"><b>查看角色</b><span class="ld-ph-full"> · 17 名角色 · 技能正文</span><span class="ld-ph-mini"> · 17 名</span><i class="ld-caret"></i></span>
+      <span class="ld-pill-tag">图鉴</span>
+    </button>
+    <div class="ld-or"><i></i><span>或 直接开局</span><i></i></div>
+    <div class="ld-row">
+      <button type="button" class="ld-btn ld-btn-red" id="btnLanding2v2" aria-label="2V2 战队" title="进入 2V2 战队选人">
+        <b>2V2 战队</b><small>4 人 · 2 打 2 · 主打模式</small>
+      </button>
+      <button type="button" class="ld-btn" id="btnLanding1v1" aria-label="1V1 单挑" title="进入 1V1 单挑选人">
+        <b>1V1 单挑</b><small>2 人 · 单挑</small>
+      </button>
+    </div>
+    <div class="ld-foot">首批 38 种牌 · 101 张 · 17 名角色<span class="ld-foot-x"> · 以牌为本体，技能为辅</span></div>
+  </div>
+</div>
+
+<!-- ============ 角色图鉴（封面「查看角色」打开） ============ -->
+<div id="codex" class="hidden" role="dialog" aria-modal="true" aria-label="角色图鉴">
+  <div class="cx-head">
+    <button type="button" class="cx-back" id="btnCodexClose">← 返回封面</button>
+    <div class="cx-title">角色图鉴<em id="cxCount">共 17 名</em></div>
+    <div class="cx-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.2 20.2l-4.1-4.1"/></svg>
+      <input id="cxSearch" type="search" placeholder="搜索角色、技能或关键词…" autocomplete="off" spellcheck="false" aria-label="搜索角色">
+      <button type="button" class="cx-clear hidden" id="cxClear" aria-label="清空搜索">×</button>
+    </div>
+  </div>
+  <div class="cx-body" id="cxBody"></div>
+  <div class="cx-mask" id="cxMask"></div>
+  <aside class="cx-detail" id="cxDetail" aria-label="角色详情">
+    <div class="cx-dh"><button type="button" class="cx-back" id="btnCxDetailClose">← 返回列表</button></div>
+    <div class="cx-dc" id="cxDetailBody"></div>
+  </aside>
+</div>
+
 <!-- ============ 选人界面 ============ -->
-<div id="setup">
+<div id="setup" class="hidden">
   <div class="title">城 隍 斩</div>
-  <div class="subtitle">试玩版 v0.15 · 2026-12-29 · 2v2 战队（4 人）＋ 1v1 单挑 · 首批牌堆 101 张 / 38 种 · 全部 17 名角色 · 基础伤害 1</div>
+  <div class="subtitle">试玩版 v0.17 · 2026-12-31 · 2v2 战队（4 人）＋ 1v1 单挑 · 首批牌堆 101 张 / 38 种 · 全部 17 名角色 · 基础伤害 1</div>
   <div class="setup-card">
     <h3>选择模式</h3>
     <div class="opt-row">
@@ -916,7 +1196,7 @@ body.in-game{--veilA:rgba(10,5,4,.12);--veilB:rgba(10,5,4,.34)}
     <button class="btn primary big" id="btnStart">开 始 对 局</button>
   </div>
   <div class="center" style="margin-top:12px">
-    <button class="btn" id="btnHelp2">口径说明（试玩版默认口径 / 简化）</button>
+    <button class="btn" id="btnBackLanding" style="margin-right:10px">← 返回主界面</button><button class="btn" id="btnHelp2">口径说明（试玩版默认口径 / 简化）</button>
   </div>
 </div>
 
@@ -980,8 +1260,8 @@ body.in-game{--veilA:rgba(10,5,4,.12);--veilB:rgba(10,5,4,.34)}
 <div id="overOverlay" class="overlay hidden"><div id="resultBox" class="resultBox"></div></div>
 <div id="helpOverlay" class="overlay hidden">
   <div class="helpBox">
-    <h2>口径说明 · 试玩版 v0.15（2v2 战队 / 1v1 单挑）</h2>
-    <p>本试玩版按 2026-12-21《城隍斩初定版》七份规则／卡牌文档 ＋ 首发角色技能设定（试玩版收录 17 名角色）实现。v0.15 改动（2026-12-29，今日第十三次改动）：只调外观与站位、不动任何规则——①角色小方块全部改到左右两列，不再有方块或明牌压在背景人物头上：2v2 左列上＝左敌、下＝你，右列上＝队友（明牌条跟在队友方块下面）、下＝右敌；1v1 对手在右列中间、你在左下；②牌桌从背景人物的脸下方开始，顶部留出一横条纯背景；③小方块、队友明牌、手牌随窗口宽度等比缩放（宽屏更大），四块方块同宽、统一最小高度接近方牌比例；④「举起了牌」的提示条从顶部正中挪到手牌栏正上方。v0.14 改动（2026-12-29，今日第十二次改动）：只改外观与出牌交互、不动任何规则——①角色面板改成小方块（像三国杀的小方块座位，四周环绕）：2v2 时队友小方块在上方正中、左敌在左、右敌在右、你自己的小方块在左下角（手牌栏上方）；1v1 时对手在上、你在左下；手牌栏保持底部原样；②背景图在牌局里也做牌桌底图：页面蒙版在牌局中调淡，牌桌改成半透明青绿玻璃，顶栏与战报栏半透明，背景图从牌桌和四周透出来；③出牌交互（点选＋拖拽）：轮到你在进二阶段时，点一张需要指定角色目标的牌（攻／先登／斩将／夺旗／陷阵／治疗／复活／珍珠港／苏联解体／削藩／借兵／滔天恨意／问斩／焦土／废牌／大恩大恶／死战／挑拨离间），牌会「举起来」浮在牌桌上跟着光标，能用的角色小方块亮起并标「目标」——点该小方块，或按住牌拖到小方块上松手，即对那名角色使用；右键／Esc／点空白处／点「放回手牌」／再点这张牌＝放回手牌。不需要指定角色目标的牌（数值牌、叠伤牌、华尔街之狼、杠杆、大赦天下、疲兵、民愤、免疫等）照旧点一下直接打出；提示条照旧用按钮选择（如连击的第二遍目标、横扫的附加目标、挑拨离间的 B）。v0.13 改动（2026-12-29，今日第十一次改动）：只改外观、不动规则——①角色面板的名字头统一改成小号：名字 18px、称号 11px（与 2v2 左右侧栏一致），1v1 两块面板与 2v2 四块面板都一样；②页面背景换成作者给的图片，按原比例横向重复拼接（不拉伸、不裁切，宽屏一排并列三张），图上层加了一层淡暗色蒙版保证文字看得清。v0.12 改动（2026-12-29，今日第十次改动）：<b>队友手牌对你明牌可见</b>由作者「就这样定」定为正式口径（不再是试玩暂定的默认口径）；规则与界面无其他变化。v0.11 改动（2026-12-29，今日第九次改动）：新增 4 人 <b>2v2 战队</b>模式（<b>1v1 单挑保留</b>，选人界面顶部切换模式）。座位顺时针：你（下）→ 左敌（左）→ 队友（上）→ 右敌（右）；你只操作自己，队友与两名敌人由电脑操作；队友手牌对你明牌可见（已定稿）、敌人不可见（武则天【告密】照常公开）。距离：相邻 1、对角 2（你的两名敌人都在相邻位，默认射程 1 就能打到；队友与对面敌人距离 2，装【射程】才够得着）。一方两人全灭即败。下面是 1v1 与 2v2 里需要说明的口径；标「默认」的是原文档尚未定稿、试玩版暂按此执行。</p>
+    <h2>口径说明 · 试玩版 v0.17（2v2 战队 / 1v1 单挑）</h2>
+    <p>本试玩版按 2026-12-21《城隍斩初定版》七份规则／卡牌文档 ＋ 首发角色技能设定（试玩版收录 17 名角色）实现。v0.17 改动（2026-12-31，今日第一次改动）：只改封面图鉴、不动任何规则——角色图鉴详情页新增<b>七维能力图</b>（雷达图：过牌／用牌／造伤／防御／控场／支援／稳定性 七轴，0~5 刻度），并标出<b>类型</b>（进攻型／防守型／控场型／支援型／全能型）与七维合计；卡片列表的称号行也带上类型，搜索框可直接搜类型（如「进攻型」）。分数取自《城隍斩初定版》七维图脚本与各角色文档「七维面板」（17 人已逐一核对一致）。v0.16 改动（2026-12-30，今日第十四次改动）：只改封面、不动任何规则——①封面从整张 JPEG 图改为纯网页矢量封面：毛体「城隍斬」从旧封面图重新矢量化（放大不糊），加朱印与入场动效；②入口改为三个：顶部「查看角色」打开<b>角色图鉴</b>（17 名角色按 神／州／国／省 分组，可搜索角色名或技能关键词，点开看等级、生命值与技能正文），下方 2V2 战队（主）、1V1 单挑照旧。v0.15 改动（2026-12-29，今日第十三次改动）：只调外观与站位、不动任何规则——①角色小方块全部改到左右两列，不再有方块或明牌压在背景人物头上：2v2 左列上＝左敌、下＝你，右列上＝队友（明牌条跟在队友方块下面）、下＝右敌；1v1 对手在右列中间、你在左下；②牌桌从背景人物的脸下方开始，顶部留出一横条纯背景；③小方块、队友明牌、手牌随窗口宽度等比缩放（宽屏更大），四块方块同宽、统一最小高度接近方牌比例；④「举起了牌」的提示条从顶部正中挪到手牌栏正上方。v0.14 改动（2026-12-29，今日第十二次改动）：只改外观与出牌交互、不动任何规则——①角色面板改成小方块（像三国杀的小方块座位，四周环绕）：2v2 时队友小方块在上方正中、左敌在左、右敌在右、你自己的小方块在左下角（手牌栏上方）；1v1 时对手在上、你在左下；手牌栏保持底部原样；②背景图在牌局里也做牌桌底图：页面蒙版在牌局中调淡，牌桌改成半透明青绿玻璃，顶栏与战报栏半透明，背景图从牌桌和四周透出来；③出牌交互（点选＋拖拽）：轮到你在进二阶段时，点一张需要指定角色目标的牌（攻／先登／斩将／夺旗／陷阵／治疗／复活／珍珠港／苏联解体／削藩／借兵／滔天恨意／问斩／焦土／废牌／大恩大恶／死战／挑拨离间），牌会「举起来」浮在牌桌上跟着光标，能用的角色小方块亮起并标「目标」——点该小方块，或按住牌拖到小方块上松手，即对那名角色使用；右键／Esc／点空白处／点「放回手牌」／再点这张牌＝放回手牌。不需要指定角色目标的牌（数值牌、叠伤牌、华尔街之狼、杠杆、大赦天下、疲兵、民愤、免疫等）照旧点一下直接打出；提示条照旧用按钮选择（如连击的第二遍目标、横扫的附加目标、挑拨离间的 B）。v0.13 改动（2026-12-29，今日第十一次改动）：只改外观、不动规则——①角色面板的名字头统一改成小号：名字 18px、称号 11px（与 2v2 左右侧栏一致），1v1 两块面板与 2v2 四块面板都一样；②页面背景换成作者给的图片，按原比例横向重复拼接（不拉伸、不裁切，宽屏一排并列三张），图上层加了一层淡暗色蒙版保证文字看得清。v0.12 改动（2026-12-29，今日第十次改动）：<b>队友手牌对你明牌可见</b>由作者「就这样定」定为正式口径（不再是试玩暂定的默认口径）；规则与界面无其他变化。v0.11 改动（2026-12-29，今日第九次改动）：新增 4 人 <b>2v2 战队</b>模式（<b>1v1 单挑保留</b>，选人界面顶部切换模式）。座位顺时针：你（下）→ 左敌（左）→ 队友（上）→ 右敌（右）；你只操作自己，队友与两名敌人由电脑操作；队友手牌对你明牌可见（已定稿）、敌人不可见（武则天【告密】照常公开）。距离：相邻 1、对角 2（你的两名敌人都在相邻位，默认射程 1 就能打到；队友与对面敌人距离 2，装【射程】才够得着）。一方两人全灭即败。下面是 1v1 与 2v2 里需要说明的口径；标「默认」的是原文档尚未定稿、试玩版暂按此执行。</p>
 
     <h4>一、牌堆与判定</h4>
     <ul>
@@ -6336,6 +6616,23 @@ function initSetup() {
   };
   applyMode();
   document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener('change', applyMode));
+  const enterSetup = (mode) => {
+    const r = document.querySelector('input[name="mode"][value="' + mode + '"]');
+    if (r) r.checked = true;
+    applyMode();
+    $('#landing').classList.add('hidden');
+    $('#setup').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  };
+  const btnL2 = document.getElementById('btnLanding2v2');
+  const btnL1 = document.getElementById('btnLanding1v1');
+  const btnBackL = document.getElementById('btnBackLanding');
+  if (btnL2) btnL2.addEventListener('click', () => enterSetup('2v2'));
+  if (btnL1) btnL1.addEventListener('click', () => enterSetup('1v1'));
+  if (btnBackL) btnBackL.addEventListener('click', () => {
+    $('#setup').classList.add('hidden');
+    $('#landing').classList.remove('hidden');
+  });
   ['selMe', 'selMate', 'selLeft', 'selRight'].forEach(id => $('#' + id).addEventListener('change', applyMode));
   $('#btnStart').addEventListener('click', () => {
     const firstEl = document.querySelector('input[name="first"]:checked');
@@ -6508,8 +6805,184 @@ function initEvents() {
   });
 }
 
+/* 七维能力图数据（v0.17）：逐字取自《城隍斩初定版·七维图·生成七维图.py》CHARTS（与 17 份角色文档「七维面板」一致）
+   七轴从正上方起顺时针：过牌／用牌／造伤／防御／控场／支援／稳定性（0~5；稳定性 3 为基准） */
+const QIWEI_AXES = ['过牌能力', '用牌能力', '造伤能力', '防御能力', '控场能力', '支援能力', '稳定性'];
+const QIWEI_DEFS = {
+  caocao: ['进攻型', [3, 0, 4, 3, 0, 0, 3]],
+  zhuyuanzhang: ['进攻型', [4, 1, 4, 1, 0, 0, 2]],
+  liubang: ['支援型', [4, 1, 1, 0, 0, 5, 4]],
+  xiangyu: ['进攻型', [0, 4, 4, 0, 0, 0, 3]],
+  yuefei: ['防守型', [4, 0, 2, 4, 0, 0, 4]],
+  simayi: ['防守型', [3, 2, 2, 5, 3, 0, 4]],
+  zhugeliang: ['支援型', [2, 2, 1, 3, 1, 4, 3]],
+  wuzetian: ['控场型', [1, 4, 0, 0, 5, 0, 3]],
+  zhaokuangyin: ['控场型', [3, 1, 2, 0, 4, 0, 3]],
+  xiaochuo: ['支援型', [2, 2, 1, 3, 2, 5, 3]],
+  liqingzhao: ['控场型', [4, 2, 0, 1, 4, 2, 3]],
+  liuche: ['进攻型', [3, 1, 4, 0, 3, 2, 3]],
+  lishimin: ['全能型', [4, 3, 3, 4, 3, 4, 3]],
+  qinshihuang: ['全能型', [5, 4, 5, 4, 4, 0, 4]],
+  shangguanwaner: ['支援型', [4, 2, 0, 0, 0, 4, 4]],
+  yangyuhuan: ['防守型', [0, 2, 0, 4, 2, 0, 4]],
+  wangzhaojun: ['控场型', [0, 1, 0, 3, 4, 2, 4]],
+};
+
+/* ---------------- 封面启动页（v0.16）：角色图鉴（数据直接读 CHAR_DEFS，改技能自动同步） ---------------- */
+function initLanding() {
+  const overlay = document.getElementById('codex');
+  if (!overlay || typeof CHAR_DEFS === 'undefined' || typeof CHAR_KEYS === 'undefined') return;
+  const bodyEl = document.getElementById('cxBody');
+  const input = document.getElementById('cxSearch');
+  const clearBtn = document.getElementById('cxClear');
+  const countEl = document.getElementById('cxCount');
+  const drawer = document.getElementById('cxDetail');
+  const mask = document.getElementById('cxMask');
+  const dBody = document.getElementById('cxDetailBody');
+  const TIER_ORDER = ['神', '半神', '州', '国', '省'];
+  const TIER_COLOR = { '神': '#b3261e', '半神': '#a13f6a', '州': '#9a6a14', '国': '#2f4f8f', '省': '#3f7a6c' };
+  const SK_CLS = { '主动技': 'act', '被动技': 'pas', '触发技': 'tri', '锁定技': 'lock' };
+
+  const chars = CHAR_KEYS.map(key => {
+    const d = CHAR_DEFS[key];
+    const title = String(d.title || '');
+    const m = title.match(/(半神|神|州|国|省)\s*(\d+)/);
+    const tier = m ? m[1] : '省';
+    const lvl = m ? m[2] : String(d.hp || '');
+    const epi = title.replace(/\s*·.*$/, '');
+    const sks = Object.keys(d.skills || {}).map(k => d.skills[k]);
+    const qw = QIWEI_DEFS[key] || null;
+    const hay = (d.name + ' ' + title + ' ' + (qw ? qw[0] + ' ' : '') + sks.map(s => s.name + ' ' + s.type + ' ' + s.text).join(' ')).toLowerCase();
+    return { key, name: d.name, epi, tier, lvl, hp: d.hp, sks, hay, qw };
+  });
+
+  function tileHTML(c, i) {
+    const tags = c.sks.map(s => `<span class="cx-tag">${esc(s.name)}</span>`).join('');
+    return `<button type="button" class="cx-tile" data-key="${c.key}" style="--i:${i}" title="查看 ${esc(c.name)} 的技能正文">
+      <span class="cx-tile-top"><span class="cx-name">${esc(c.name)}</span><span class="cx-badge">${esc(c.tier)}</span></span>
+      <span class="cx-epi">${esc(c.epi)}${c.qw ? ' · ' + esc(c.qw[0]) : ''} · 生命值 ${esc(String(c.hp))}</span>
+      <span class="cx-sks">${tags}<span class="cx-tag cx-tag-type">${c.sks.length} 个技能</span></span>
+    </button>`;
+  }
+
+  function render() {
+    const raw = (input.value || '').trim();
+    const q = raw.toLowerCase();
+    let html = '', total = 0, idx = 0;
+    for (const tier of TIER_ORDER) {
+      const list = chars.filter(c => c.tier === tier && (!q || c.hay.indexOf(q) !== -1));
+      if (!list.length) continue;
+      total += list.length;
+      html += `<section class="cx-group" data-tier="${esc(tier)}"><h3 class="cx-gh"><i class="cx-dot"></i>${esc(tier)}<small>生命值 ${esc(list[0].lvl)} · ${list.length} 名</small></h3><div class="cx-grid">`;
+      for (const c of list) html += tileHTML(c, idx++);
+      html += '</div></section>';
+    }
+    if (!html) {
+      html = `<div class="cx-empty"><b>没找到「${esc(raw)}」</b>换个角色名或技能关键词试试</div>`;
+    }
+    bodyEl.innerHTML = `<div class="cx-inner">${html}</div>`;
+    countEl.textContent = q ? `找到 ${total} 名` : `共 ${chars.length} 名`;
+    clearBtn.classList.toggle('hidden', !input.value);
+  }
+
+  /* 七维能力图（v0.17）：SVG 七轴雷达（0~5，从正上方起顺时针），配色跟随角色等级色 tc */
+  const QW_SHORT = ['过牌', '用牌', '造伤', '防御', '控场', '支援', '稳定性'];
+  const TYPE_CLS = { '进攻型': 'atk', '防守型': 'def', '控场型': 'ctl', '支援型': 'sup', '全能型': 'all' };
+  function radarSVG(v, tc) {
+    const CX = 160, CY = 148, R = 96, N = 7;
+    const pt = (i, r) => { const a = (-90 + i * 360 / N) * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+    const f = n => n.toFixed(1);
+    const scale = x => R * Math.max(0, Math.min(5, x)) / 5;
+    const rings = [], spokes = [], dp = [], dots = [], labels = [];
+    for (let k = 5; k >= 1; k--) {
+      const p = [];
+      for (let i = 0; i < N; i++) { const q = pt(i, R * k / 5); p.push(f(q[0]) + ',' + f(q[1])); }
+      rings.push(`<polygon points="${p.join(' ')}" fill="${k % 2 ? '#fffdf8' : '#f7f0e3'}" fill-opacity=".6" stroke="${k === 5 ? '#d6c7ae' : '#e8decd'}" stroke-width="${k === 5 ? 1.3 : 1}"/>`);
+    }
+    for (let i = 0; i < N; i++) {
+      const q = pt(i, R);
+      spokes.push(`<line x1="${CX}" y1="${CY}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="#e8decd" stroke-width="1"/>`);
+      const qv = pt(i, scale(v[i]));
+      dp.push(f(qv[0]) + ',' + f(qv[1]));
+      if (v[i] > 0) dots.push(`<circle cx="${f(qv[0])}" cy="${f(qv[1])}" r="3.3" fill="#fffdf8" stroke="${tc}" stroke-width="2.1"/>`);
+      const lq = pt(i, R + 21);
+      const anchor = i === 0 ? 'middle' : (i <= 3 ? 'start' : 'end');
+      labels.push(`<text x="${f(lq[0])}" y="${f(lq[1] + 4.5)}" text-anchor="${anchor}" class="cx-radar-lab">${QW_SHORT[i]}</text>`);
+    }
+    const aria = QIWEI_AXES.map((a, i) => a + ' ' + v[i]).join('、');
+    return `<svg class="cx-radar" viewBox="0 0 320 268" role="img" aria-label="七维能力图：${aria}">${rings.join('')}${spokes.join('')}<g class="cx-radar-shape"><polygon points="${dp.join(' ')}" fill="${tc}" fill-opacity=".17" stroke="${tc}" stroke-width="2.2" stroke-linejoin="round"/>${dots.join('')}</g>${labels.join('')}</svg>`;
+  }
+  function qiweiHTML(c, tc) {
+    const qw = c.qw;
+    if (!qw) return '';
+    const type = qw[0], vals = qw[1];
+    const total = vals.reduce((a, b) => a + b, 0);
+    const rows = vals.map((val, i) => `<div class="cx-qw-row"><span class="cx-qw-k">${QIWEI_AXES[i]}</span><span class="cx-qw-bar">${[0, 1, 2, 3, 4].map(j => `<i${j < val ? ' class="on"' : ''}></i>`).join('')}</span><span class="cx-qw-n">${val}</span></div>`).join('');
+    return `<div class="cx-sectitle">七维能力图</div>
+      <div class="cx-qw" style="--tc:${tc}">
+        <div class="cx-qw-top"><span class="cx-type t-${TYPE_CLS[type] || 'all'}">${esc(type)}</span><span class="cx-qw-total">七维合计 <b>${total}</b> / 35</span></div>
+        <div class="cx-qw-svg">${radarSVG(vals, tc)}</div>
+        <div class="cx-qw-list">${rows}</div>
+      </div>`;
+  }
+
+  function openDetail(key) {
+    const c = chars.find(x => x.key === key);
+    if (!c) return;
+    const tc = TIER_COLOR[c.tier] || '#b3261e';
+    const skills = c.sks.map((s, i) => {
+      const isExtra = (s.name === '神' || s.name === '半神') && s.type === '被动技';
+      const cls = isExtra ? 'extra' : (SK_CLS[s.type] || 'pas');
+      return `<div class="cx-skill" style="--i:${i}"><div class="cx-skh"><b class="cx-skn">【${esc(s.name)}】</b><span class="cx-skt ${cls}">${esc(s.type)}${isExtra ? ' · 等级附加' : ''}</span></div><p class="cx-skt-text">${esc(s.text)}</p></div>`;
+    }).join('');
+    dBody.innerHTML = `<div class="cx-dhead"><h2 class="cx-dname">${esc(c.name)}</h2><span class="cx-depi">${esc(c.epi)}</span></div>
+      <div class="cx-dmeta"><span class="cx-chip cx-chip-tier" style="--tc:${tc}"><b>${esc(c.tier)}</b></span><span class="cx-chip">生命值 <b>${esc(String(c.hp))}</b></span><span class="cx-chip">技能 <b>${c.sks.length}</b> 个</span></div>
+      ${qiweiHTML(c, tc)}
+      <div class="cx-sectitle">技能正文</div>${skills}
+      <div class="cx-dfoot">《城隍斩》试玩版 v0.17 · 角色图鉴：正文与选人界面、对局内显示一致（实时读取角色数据）；七维能力图同《城隍斩初定版》七维图。</div>`;
+    dBody.scrollTop = 0;
+    drawer.classList.add('open');
+    mask.classList.add('show');
+  }
+  function closeDetail() { drawer.classList.remove('open'); mask.classList.remove('show'); }
+  function openCodex() {
+    overlay.classList.remove('hidden');
+    render();
+    setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 80);
+  }
+  function closeCodex() {
+    closeDetail();
+    overlay.classList.add('hidden');
+    input.value = '';
+  }
+
+  const btnOpen = document.getElementById('btnLandingCodex');
+  if (btnOpen) btnOpen.addEventListener('click', openCodex);
+  document.getElementById('btnCodexClose').addEventListener('click', closeCodex);
+  document.getElementById('btnCxDetailClose').addEventListener('click', closeDetail);
+  mask.addEventListener('click', closeDetail);
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const t = bodyEl.querySelector('.cx-tile');
+      if (t) t.click();
+    }
+  });
+  clearBtn.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+  bodyEl.addEventListener('click', e => {
+    const t = e.target.closest('.cx-tile');
+    if (t) openDetail(t.dataset.key);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || overlay.classList.contains('hidden')) return;
+    if (drawer.classList.contains('open')) closeDetail(); else closeCodex();
+  });
+}
+
 initSetup();
 initEvents();
+initLanding();
 
 </script>
 </body>
